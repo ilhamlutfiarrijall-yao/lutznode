@@ -1,0 +1,105 @@
+<div align="center">
+
+  <img src="screenshots/monitoring.png" alt="LutzNode Web Dashboard" width="100%" style="max-width: 860px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+
+  <br/><br/>
+
+  <h1>LutzNode</h1>
+  <p><strong>Mini Server Linux, Penyimpanan Cloud Pribadi &amp; AI Gateway untuk Android (Aplikasi APK &amp; Termux)</strong></p>
+
+  <p>
+    <a href="https://github.com/Lutzx999/LutzNode/releases"><img src="https://img.shields.io/badge/version-v2.2.14-blue?style=flat-square" alt="Version"></a>
+    <img src="https://img.shields.io/badge/platform-Android%20APK%20(6.0%2B)%20%7C%20Termux-10B981?style=flat-square" alt="Platform">
+    <img src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-06B6D4?style=flat-square" alt="ABI">
+    <img src="https://img.shields.io/badge/node-%3E%3D18.0.0-8B5CF6?style=flat-square" alt="Node.js">
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-f97316?style=flat-square" alt="Changelog"></a>
+    <img src="https://img.shields.io/badge/license-MIT-EAB308?style=flat-square" alt="License">
+  </p>
+
+</div>
+
+---
+
+## 2 Edisi Resmi LutzNode
+
+LutzNode tersedia dalam **2 edisi** yang memakai mesin server dan dashboard yang sama:
+
+| Edisi | Target Perangkat | Cara Pasang | Lingkungan Sistem |
+| :--- | :--- | :--- | :--- |
+| **Aplikasi Android (APK)** | Android **6.0+** (`minSdk 23`) | Pasang file `.apk` langsung | **Ubuntu 22.04 PRoot** mandiri (tanpa Termux) |
+| **Termux CLI** | Termux (Android 5.0–16+ / Linux) | Jalankan `install.sh` di Termux | **Native Termux** |
+
+---
+
+## Edisi 1: Aplikasi Android (APK)
+
+Cocok untuk pengguna yang ingin langsung memakai server tanpa memasang Termux.
+
+### Pilihan File APK
+
+| File APK | Arsitektur | Untuk Perangkat |
+| :--- | :--- | :--- |
+| `LutzNode-modern-arm64-v8a.apk` | `arm64-v8a` (64-bit) | HP Android modern (keluaran 2017 ke atas) |
+| `LutzNode-lama-armeabi-v7a.apk` | `armeabi-v7a` (32-bit) | HP Android lama 32-bit (Android 6.0 ke atas, termasuk Vivo Y66) |
+
+### Mode Operasi Aplikasi
+- **Jadikan HP Ini Server (Host Mode)**: Menyiapkan Ubuntu 22.04 minimal, Node.js, OpenSSH (`2222`), `cloudflared`, dan Dashboard (`8080`). Dilengkapi **Terminal PTY interaktif** (mirip Termux/Termius dengan tombol `ESC`, `TAB`, `CTRL`, `ALT`, panah) dan **File Manager** gaya ZArchiver (tekan lama untuk salin, bagikan ke aplikasi/URL ber-PIN, edit, ubah nama, hapus).
+- **Akses Server Lain (Remote Client Mode)**: Hubungkan aplikasi ke server LutzNode lain menggunakan alamat IP lokal / URL Tunnel dan **Token Akses (`lnz_...`)** dari menu *Pengaturan ➜ Jaringan*.
+
+---
+
+## Edisi 2: Termux CLI
+
+Buka aplikasi **Termux** (disarankan versi [F-Droid](https://f-droid.org/packages/com.termux/)), lalu jalankan:
+
+```bash
+pkg update -y && pkg install git -y && rm -rf LutzNode && git clone https://github.com/Lutzx999/LutzNode.git && cd LutzNode && bash install.sh
+```
+
+---
+
+## Perbedaan Perintah Terminal (Aplikasi APK vs Termux)
+
+Karena **Versi Aplikasi APK** berjalan di atas **Ubuntu 22.04**, perintahnya berbeda dengan **Termux**:
+
+| Kebutuhan | Versi Aplikasi Android (Ubuntu) | Versi Termux |
+| :--- | :--- | :--- |
+| Perbarui daftar paket | `apt update` | `pkg update` |
+| Pasang paket / aplikasi | `apt install <nama-paket> -y` | `pkg install <nama-paket> -y` |
+| Hapus paket | `apt remove <nama-paket>` | `pkg uninstall <nama-paket>` |
+| Folder kerja awal | `/root/workspace` | `~/workspace` |
+| Kelola / update LutzNode | Lewat menu **Pengaturan** & **Logs** di aplikasi | `lutz status`, `lutz update`, `lutz restart`, `lutz stop`, `lutz logs` |
+| Jalankan manual | Otomatis saat aplikasi dibuka | `./start.sh` atau `lutz restart` |
+
+---
+
+## Akses Dashboard & Login Default
+
+- **Di HP sendiri**: `http://127.0.0.1:8080`
+- **Satu jaringan Wi-Fi**: `http://<IP-Lokal-HP>:8080`
+- **Dari internet (Tunnel)**: URL Cloudflare Tunnel yang tampil di *Pengaturan ➜ Jaringan*
+- **Login bawaan**: Username `admin` | Password `admin123` *(otomatis tersinkron dengan password SSH port `2222`, segera ubah di menu Pengaturan)*
+
+---
+
+## Fitur Utama
+
+- **Pemantauan Real-Time**: CPU, RAM, penyimpanan, suhu, baterai, dan kontrol senter.
+- **Terminal Terpisah Sesuai Platform**: Terminal PTY penuh ala Termux/Termius di Aplikasi Android, serta Web Terminal streaming di browser website.
+- **File Manager**: Mendukung tekan lama, salin/tempel folder, ekstrak/unduh ZIP, bagikan langsung ke aplikasi lain, atau buat tautan berbagi ber-PIN dengan batas waktu.
+- **Logs Server & PM2**: Pembaruan otomatis saat tab dibuka dengan filter kategori (`Semua`, `Keamanan`, `Jaringan`, `Sistem`, `Error`) serta pemilihan log per proses PM2.
+- **App Center & Pembaruan 1-Klik**: Pasang layanan seperti **9Router**, **Nextcloud**, dan **Immich**, serta pembaruan langsung dari GitHub.
+
+---
+
+## Agar Server Tetap Aktif 24 Jam
+
+1. Buka *Pengaturan HP ➜ Aplikasi ➜ LutzNode (atau Termux) ➜ Baterai*, pilih **Tidak Dibatasi (*Unrestricted*)**.
+2. Kunci aplikasi **LutzNode** / **Termux** di menu *Recent Apps* agar tidak ditutup sistem.
+
+---
+
+## Catatan Rilis & Lisensi
+
+- Riwayat pembaruan lengkap tersedia di [CHANGELOG.md](CHANGELOG.md).
+- Pengembang: **Lutz** ([@Lutzx999](https://github.com/Lutzx999)) — [example.com](https://example.com) • Lisensi **MIT** (berbasis LenzNode oleh Lenz, lihat [LICENSE](LICENSE)).
